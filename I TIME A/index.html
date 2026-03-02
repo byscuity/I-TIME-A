@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca CEP - Encontre seu endereço</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Busca CEP</h1>
+            <p>Encontre qualquer endereço do Brasil através do CEP</p>
+        </div>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="cepInput" 
+                placeholder="Digite o CEP (apenas números)" 
+                maxlength="9"
+                pattern="\d*"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+            >
+            <button onclick="buscarCEP()" id="btnBuscar">
+                <span>Buscar</span>
+                <span class="loader"></span>
+            </button>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            ⚠️ CEP não encontrado. Verifique o número digitado.
+        </div>
+
+        <div class="result-card" id="resultCard">
+            <div class="card-header">
+                <h2>📋 Resultado da Busca</h2>
+                <div class="cep-resultado">
+                    CEP: <span id="cepResultado">_____-___</span>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Logradouro</div>
+                    <div class="info-value" id="logradouro">-</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Bairro</div>
+                    <div class="info-value" id="bairro">-</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Cidade</div>
+                    <div class="info-value" id="cidade">-</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Estado</div>
+                    <div class="info-value" id="estado">-</div>
+                </div>
+            </div>
+
+            <div class="info-footer">
+                <div class="dica">
+                    💡 Dica: Digite apenas números, sem pontos ou traços
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Desenvolvido para atividade de HTML, CSS e JavaScript</p>
+            <a href="https://github.com/seu-usuario/busca-cep" target="_blank">📁 Repositório no GitHub</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
